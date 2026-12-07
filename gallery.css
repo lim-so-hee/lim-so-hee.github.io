@@ -1,0 +1,183 @@
+/* gallery.css — 갤러리 한 장. 토큰은 tokens-v8.css, 머리말·푸터는 home.css·pillnav.css.
+   벤토 배치: 열은 4칸(태블릿 3, 휴대폰 2). 가로로 긴 그림(유튜브·배너·슬라이드)과
+   일부 블로그 섬네일은 2칸을 차지한다. 칸 높이는 gallery.html의 스크립트가
+   그림 비율대로 계산해 그림이 잘리지 않는다. */
+
+.gallery {
+  padding-block: var(--space-2xl) var(--pad-section);
+}
+
+.gallery__eyebrow {
+  margin: 0 0 var(--space-sm);
+  color: var(--accent);
+  font-size: 1.125rem;
+  letter-spacing: var(--ls-en-serif);
+}
+
+.gallery__title {
+  margin: 0;
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-h2);
+  font-weight: 400;
+}
+
+.gallery__title b {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.gallery__lede {
+  max-width: 40em;
+  margin: var(--space-lg) 0 0;
+  font-size: var(--t-lead);
+  line-height: var(--lh-body-long);
+  color: var(--ink);
+}
+
+.gallery__note {
+  max-width: 48em;
+  margin: var(--space-xs) 0 0;
+  font-size: var(--t-caption);
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+
+/* ─ 벤토 ─────────────────────────────────────────────────────────── */
+.bento {
+  list-style: none;
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  grid-auto-flow: dense;
+  align-items: start;
+}
+
+.bento.is-js {
+  grid-auto-rows: 8px;
+  align-items: stretch;
+}
+
+.tile--wide,
+.tile--feature {
+  grid-column: span 2;
+}
+
+.tile__link {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--accent-tint);
+  border-bottom: 0;
+  color: inherit;
+  text-decoration: none;
+  outline-offset: 3px;
+}
+
+.tile__link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+/* 캡션 — 마우스를 올리거나 키보드로 고르면 아래에서 떠오른다. */
+.tile__cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2.25rem 1rem 0.9rem;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.86), rgba(10, 10, 10, 0.55) 60%, rgba(10, 10, 10, 0));
+  color: #fff;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out);
+}
+
+.tile__kind {
+  font-size: var(--t-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.tile__title {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tile__go {
+  margin-top: 2px;
+  font-size: var(--t-caption);
+  color: var(--accent-face);
+  font-weight: 600;
+}
+
+.tile__link:hover img,
+.tile__link:focus-visible img {
+  transform: scale(1.03);
+}
+
+.tile__link:hover .tile__cap,
+.tile__link:focus-visible .tile__cap,
+.tile__link:focus-within .tile__cap {
+  opacity: 1;
+  transform: none;
+}
+
+/* 마우스가 없는 기기(휴대폰·태블릿)는 올릴 수 없으니 종류와 제목을 늘 보여준다. */
+@media (hover: none) {
+  .tile__cap {
+    opacity: 1;
+    transform: none;
+    padding: 1.75rem 0.75rem 0.65rem;
+  }
+  .tile__go {
+    display: none;
+  }
+  .tile__title {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile__link img,
+  .tile__cap {
+    transition: none;
+  }
+  .tile__link:hover img,
+  .tile__link:focus-visible img {
+    transform: none;
+  }
+}
+
+@media (max-width: 68.75rem) {
+  .bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tile--feature {
+    grid-column: span 1;
+  }
+  .tile__link {
+    border-radius: 10px;
+  }
+}

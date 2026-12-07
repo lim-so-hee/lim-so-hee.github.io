@@ -485,6 +485,20 @@
   }
 }
 
+/* 2026-12-08 Gallery 항목이 늘어 375px 화면에서 알약이 400px이 되어
+   Key Projects가 가로 스크롤 뒤로 밀렸다. 휴대폰 폭에서만 항목 좌우
+   여백을 16px → 11px로 줄여 다섯 항목이 한 화면에 들어오게 한다. */
+@media (max-width: 30rem) {
+  .pillnav__list > li > a,
+  .pillnav__toggle {
+    padding-inline: 11px;
+  }
+
+  .pillnav__home {
+    padding-inline: 10px !important;
+  }
+}
+
 /* 320px급 화면에서도 세 항목을 한 번에 확인할 수 있게, 가장 좁은 구간에서만
    알약 안쪽 여백을 줄인다. 보이지 않는 ::after 터치 영역은 44px로 유지한다. */
 @media (max-width: 22rem) {
