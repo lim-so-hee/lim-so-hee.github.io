@@ -28,7 +28,6 @@
 }
 
 .gallery__lede {
-  max-width: 40em;
   margin: var(--space-lg) 0 0;
   font-size: var(--t-lead);
   line-height: var(--lh-body-long);
@@ -36,11 +35,20 @@
 }
 
 .gallery__note {
-  max-width: 48em;
   margin: var(--space-xs) 0 0;
   font-size: var(--t-caption);
   line-height: var(--lh-body);
   color: var(--muted);
+}
+
+/* 문구는 줄바꿈 없이 한 줄로(2026-12-08 사용자 지시). 화면이 문장보다
+   좁을 때만 자연스럽게 다음 줄로 넘어간다. */
+@media (min-width: 68.76rem) {
+  .gallery__title,
+  .gallery__lede,
+  .gallery__note {
+    white-space: nowrap;
+  }
 }
 
 /* ─ 벤토 ─────────────────────────────────────────────────────────── */
@@ -112,10 +120,9 @@
   font-size: 0.9375rem;
   line-height: 1.4;
   font-weight: 600;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tile__go {
